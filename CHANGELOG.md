@@ -6,6 +6,16 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-27
+
+### Changed
+
+1. Skills re-vendored from hitechcloud-skills v0.3.0: 52 skills. New `hitechcloud-panel` (HiTechCloud Panel
+   plans and prices, ordering on my.hitechcloud.vn, `hitechcloudcli license <key>`, signed builds in
+   hitechcloud-panel-releases); Terraform provider v1.3.1 with GPG-signed releases; OTE sandbox simulated
+   calls in `hitechcloud-user-api`; Gmail/Outlook sign-in with HiTechCloud ID in `hitechcloud-mail`;
+   Kotlin, Swift and Dart in the SDK skills (from v0.2.2).
+
 ## [0.2.1] - 2026-12-27
 
 ### Changed
@@ -32,7 +42,8 @@ All notable changes to this project are documented here. The format follows
 3. CI: official `config-yaml` validator on every block, repository rules, real Continue CLI (`cn`) load
    test, vendored skills check, Agent Skills validator, public-content scan and gitleaks.
 
-[Unreleased]: https://github.com/hitechcloudvn/hitechcloud-continue/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/hitechcloudvn/hitechcloud-continue/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/hitechcloudvn/hitechcloud-continue/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/hitechcloudvn/hitechcloud-continue/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/hitechcloudvn/hitechcloud-continue/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/hitechcloudvn/hitechcloud-continue/releases/tag/v0.1.0
