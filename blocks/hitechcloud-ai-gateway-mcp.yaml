@@ -1,5 +1,5 @@
 name: HiTechCloud AI Gateway MCP
-version: 0.3.1
+version: 0.3.3
 schema: v1
 mcpServers:
   - name: HiTechCloud AI Gateway
