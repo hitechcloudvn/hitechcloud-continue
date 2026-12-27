@@ -1,0 +1,116 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  config-yaml:
+    name: Official Continue validator (@continuedev/config-yaml)
+    runs-on: ubuntu-latest
+    env:
+      CONFIG_YAML_VERSION: "1.42.0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install config-yaml
+        run: npm install -g "@continuedev/config-yaml@${CONFIG_YAML_VERSION}" --no-audit --no-fund
+      - name: Validate example config and every block
+        run: |
+          for f in examples/config.yaml .continue/*/*.yaml blocks/*.yaml; do
+            echo "== $f"
+            config-yaml "$f"
+          done
+
+  checks:
+    name: Repository rules and installer
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install check tools
+        run: python -m pip install --disable-pip-version-check ruff
+      - name: Repository checks
+        run: python -I scripts/check_repo.py
+      - name: Ruff
+        run: |
+          ruff check scripts
+          ruff format --check scripts
+      - name: Installer smoke test (throwaway HOME)
+        run: |
+          export HOME="$(mktemp -d)"
+          python -I scripts/install.py global --model test-model
+          test -f "$HOME/.continue/mcpServers/hitechcloud.yaml"
+          grep -q "model: test-model" "$HOME/.continue/models/hitechcloud-ai-gateway.yaml"
+          test -f "$HOME/.continue/skills/hitechcloud-mcp/SKILL.md"
+          mkdir -p "$HOME/proj" && python -I scripts/install.py project "$HOME/proj" --oauth
+          ! grep -q apiKey "$HOME/proj/.continue/mcpServers/hitechcloud.yaml"
+          python -I scripts/install.py uninstall
+          python -I scripts/install.py uninstall --project "$HOME/proj"
+          test ! -e "$HOME/.continue/mcpServers/hitechcloud.yaml"
+
+  cn-load:
+    name: Real Continue CLI (cn) loads the MCP block
+    runs-on: ubuntu-latest
+    env:
+      CN_VERSION: "1.5.47"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Continue CLI
+        run: npm install -g "@continuedev/cli@${CN_VERSION}" --no-audit --no-fund
+      - name: Load block (invalid token must be rejected by the server)
+        run: bash scripts/ci_cn_load.sh
+
+  public-content:
+    name: Secret and public-content scan
+    runs-on: ubuntu-latest
+    env:
+      GITLEAKS_VERSION: "8.30.1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: HiTechCloud public-content rules
+        run: python -I scripts/scan_public.py
+      - name: Install gitleaks
+        run: |
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfL -o "${archive}" "${base}/${archive}"
+          curl -sSfL -o checksums.txt "${base}/gitleaks_${GITLEAKS_VERSION}_checksums.txt"
+          grep " ${archive}$" checksums.txt | sha256sum -c -
+          tar -xzf "${archive}" gitleaks
+          rm "${archive}" checksums.txt
+      - name: gitleaks (history and working tree)
+        run: |
+          ./gitleaks git --no-banner --redact --verbose .
+          ./gitleaks dir --no-banner --redact --verbose .
+
+  skills:
+    name: Vendored skills match hitechcloud-skills
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Agent Skills reference validator
+        run: python -m pip install --disable-pip-version-check skills-ref
+      - name: Compare with the pinned upstream tag
+        run: python -I scripts/sync_skills.py --check
+      - name: Validate each skill
+        run: for dir in .continue/skills/*/; do agentskills validate "$dir"; done

@@ -1,0 +1,14 @@
+name: HiTechCloud AI Gateway
+version: 0.1.0
+schema: v1
+models:
+  - name: HiTechCloud AI Gateway
+    provider: openai
+    # Replace with a model ID returned by GET https://ai-hub.hitechcloud.vn/gateway/v1/models
+    model: your-model-id
+    apiBase: https://ai-hub.hitechcloud.vn/gateway/v1
+    apiKey: ${{ secrets.HITECHCLOUD_AI_API_KEY }}
+    roles:
+      - chat
+      - edit
+      - apply
