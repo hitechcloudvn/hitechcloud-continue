@@ -1,5 +1,5 @@
 name: HiTechCloud AI Gateway
-version: 0.3.0
+version: 0.3.1
 schema: v1
 models:
   - name: HiTechCloud AI Gateway
