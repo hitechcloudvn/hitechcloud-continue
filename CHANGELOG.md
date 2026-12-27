@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-27
+
+### Changed
+
+1. Skills re-vendored from hitechcloud-skills v0.2.1 (Terraform provider v1.3.0).
+
 ## [0.2.0] - 2026-12-27
 
 ### Changed
@@ -26,6 +32,7 @@ All notable changes to this project are documented here. The format follows
 3. CI: official `config-yaml` validator on every block, repository rules, real Continue CLI (`cn`) load
    test, vendored skills check, Agent Skills validator, public-content scan and gitleaks.
 
-[Unreleased]: https://github.com/hitechcloudvn/hitechcloud-continue/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/hitechcloudvn/hitechcloud-continue/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/hitechcloudvn/hitechcloud-continue/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/hitechcloudvn/hitechcloud-continue/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/hitechcloudvn/hitechcloud-continue/releases/tag/v0.1.0
