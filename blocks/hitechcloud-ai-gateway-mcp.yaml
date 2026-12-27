@@ -1,0 +1,9 @@
+name: HiTechCloud AI Gateway MCP
+version: 0.1.0
+schema: v1
+mcpServers:
+  - name: HiTechCloud AI Gateway
+    type: streamable-http
+    url: https://ai-hub.hitechcloud.vn/gateway/mcp
+    apiKey: ${{ secrets.HITECHCLOUD_AI_API_KEY }}
+    connectionTimeout: 30000

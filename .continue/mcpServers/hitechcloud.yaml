@@ -1,0 +1,9 @@
+name: HiTechCloud MCP
+version: 0.1.0
+schema: v1
+mcpServers:
+  - name: HiTechCloud
+    type: streamable-http
+    url: https://mcp.hitechcloud.vn/mcp
+    apiKey: ${{ secrets.HITECHCLOUD_TOKEN }}
+    connectionTimeout: 30000
