@@ -1,5 +1,5 @@
 name: HiTechCloud MCP
-version: 0.3.4
+version: 0.4.0
 schema: v1
 mcpServers:
   - name: HiTechCloud
