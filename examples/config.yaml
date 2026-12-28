@@ -3,7 +3,7 @@
 #   HITECHCLOUD_TOKEN=hbuat_...           personal access token for the customer MCP server
 #   HITECHCLOUD_AI_API_KEY=sk-...         AI Hub key for the model gateway
 name: HiTechCloud
-version: 0.3.4
+version: 0.4.0
 schema: v1
 
 models:
