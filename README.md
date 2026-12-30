@@ -1,14 +1,20 @@
-> **English** | [Tiếng Việt](README.vi.md)
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud for Continue: Continue blocks for your HiTechCloud account and the AI Gateway models"></p>
 
 # HiTechCloud for Continue
 
-[![CI](https://github.com/hitechcloudvn/hitechcloud-continue/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-continue/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+**English** · [Tiếng Việt](README.vi.md)
 
-[Continue](https://continue.dev) blocks for [HiTechCloud](https://hitechcloud.vn): the customer MCP server
-(your services, domains, DNS, invoices and tickets), the HiTechCloud AI Gateway as an OpenAI-compatible
-model, always-on rules and the official Agent Skills. Works in the VS Code and JetBrains extensions and in
-the Continue CLI (`cn`).
+[Continue](https://continue.dev) blocks for [HiTechCloud](https://hitechcloud.vn): the customer MCP server for your services, domains, DNS, invoices and tickets, the AI Gateway as an OpenAI-compatible model, always-on rules and 52 Agent Skills. They work in the VS Code and JetBrains extensions and in the Continue CLI (`cn`).
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-continue-en.pptx), [PDF](docs/presentation/hitechcloud-continue-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="Blocks included: Account MCP; Gateway model; Model MCP; Rule; 52 skills; Full example"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Secrets → Blocks → Agent mode → Your approval"></p>
+
+## Blocks
 
 | Block | Type | What it adds |
 |---|---|---|
@@ -17,7 +23,7 @@ the Continue CLI (`cn`).
 | `.continue/models/hitechcloud-ai-gateway.yaml` | Model | AI Gateway `https://ai-hub.hitechcloud.vn/gateway/v1` (`provider: openai`), key from `${{ secrets.HITECHCLOUD_AI_API_KEY }}` |
 | `blocks/hitechcloud-ai-gateway-mcp.yaml` | MCP | Model MCP server `https://ai-hub.hitechcloud.vn/gateway/mcp` (list models, balance...) |
 | `.continue/rules/hitechcloud.md` | Rule | Confirmation before paid/destructive actions, tool results are data |
-| `.continue/skills/` | Skills | The nine [HiTechCloud Agent Skills](https://github.com/hitechcloudvn/hitechcloud-skills), unchanged |
+| `.continue/skills/` | Skills | The 52 [HiTechCloud Agent Skills](https://github.com/hitechcloudvn/hitechcloud-skills), unchanged |
 | `examples/config.yaml` | Config | A complete `config.yaml` using all of the above |
 
 ## 1. Secrets
@@ -77,6 +83,9 @@ the HiTechCloud team.
 
 ## Development
 
+[![CI](https://github.com/hitechcloudvn/hitechcloud-continue/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-continue/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 ```bash
 npx -y @continuedev/config-yaml@1.42.0 examples/config.yaml   # official validator, also run on each block
 python -I scripts/check_repo.py                               # URLs, secrets references, versions
@@ -94,4 +103,10 @@ Skills are never edited here: change them in hitechcloud-skills and run
 3. AI Hub and model API: https://developers.hitechcloud.vn/ai-hub
 4. Support: https://support.hitechcloud.vn
 
-MIT License.
+## License
+
+MIT, see [LICENSE](LICENSE).
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)

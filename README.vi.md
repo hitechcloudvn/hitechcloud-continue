@@ -1,13 +1,20 @@
-> [English](README.md) | **Tiếng Việt**
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="HiTechCloud cho Continue: Các block Continue cho tài khoản HiTechCloud và mô hình AI Gateway"></p>
 
 # HiTechCloud cho Continue
 
-[![CI](https://github.com/hitechcloudvn/hitechcloud-continue/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-continue/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[English](README.md) · **Tiếng Việt**
 
-Các block [Continue](https://continue.dev) cho [HiTechCloud](https://hitechcloud.vn): máy chủ MCP khách hàng
-(dịch vụ, tên miền, DNS, hoá đơn, ticket của bạn), AI Gateway HiTechCloud dạng mô hình tương thích OpenAI,
-rules luôn bật và Agent Skills chính thức. Dùng được trong tiện ích VS Code, JetBrains và Continue CLI (`cn`).
+Các block [Continue](https://continue.dev) cho [HiTechCloud](https://hitechcloud.vn): MCP khách hàng để đọc dịch vụ, tên miền, DNS, hoá đơn, ticket; AI Gateway dưới dạng mô hình tương thích OpenAI; quy tắc luôn bật và 52 Agent Skill. Dùng được trong tiện ích VS Code, JetBrains và Continue CLI (`cn`).
+
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/hitechcloud-continue-vi.pptx), [PDF](docs/presentation/hitechcloud-continue-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Các block có sẵn: MCP tài khoản; Mô hình Gateway; MCP mô hình; Quy tắc; 52 skill; Ví dụ đầy đủ"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Secret → Block → Chế độ Agent → Bạn duyệt"></p>
+
+## Các block
 
 | Block | Loại | Tác dụng |
 |---|---|---|
@@ -16,7 +23,7 @@ rules luôn bật và Agent Skills chính thức. Dùng được trong tiện í
 | `.continue/models/hitechcloud-ai-gateway.yaml` | Mô hình | AI Gateway `https://ai-hub.hitechcloud.vn/gateway/v1` (`provider: openai`), khoá từ `${{ secrets.HITECHCLOUD_AI_API_KEY }}` |
 | `blocks/hitechcloud-ai-gateway-mcp.yaml` | MCP | MCP mô hình `https://ai-hub.hitechcloud.vn/gateway/mcp` (danh sách mô hình, số dư...) |
 | `.continue/rules/hitechcloud.md` | Rule | Hỏi trước thao tác tốn tiền/phá huỷ, kết quả công cụ là dữ liệu |
-| `.continue/skills/` | Skill | 9 [Agent Skill HiTechCloud](https://github.com/hitechcloudvn/hitechcloud-skills), chép nguyên văn |
+| `.continue/skills/` | Skill | 52 [Agent Skill HiTechCloud](https://github.com/hitechcloudvn/hitechcloud-skills), chép nguyên văn |
 | `examples/config.yaml` | Cấu hình | `config.yaml` đầy đủ dùng tất cả các block trên |
 
 ## 1. Bí mật
@@ -72,6 +79,9 @@ Các block theo đúng định dạng block của Continue Hub (`name`, `version
 
 ## Phát triển
 
+[![CI](https://github.com/hitechcloudvn/hitechcloud-continue/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-continue/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 ```bash
 npx -y @continuedev/config-yaml@1.42.0 examples/config.yaml   # trình kiểm chính thức, chạy cho từng block
 python -I scripts/check_repo.py                               # URL, tham chiếu bí mật, phiên bản
@@ -88,4 +98,10 @@ Không sửa skill ở đây: sửa ở hitechcloud-skills rồi chạy `python 
 3. AI Hub và API mô hình: https://developers.hitechcloud.vn/ai-hub
 4. Hỗ trợ: https://support.hitechcloud.vn
 
-Giấy phép MIT.
+## Giấy phép
+
+MIT, xem [LICENSE](LICENSE).
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)
